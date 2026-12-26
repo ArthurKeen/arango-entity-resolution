@@ -46,6 +46,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   data gives the same results as before.
 - `EmbeddingService` no longer needs database credentials to compute embeddings. It
   opens the configured database when embeddings are read or stored.
+- **LSH blocking returned only some of a bucket's pairs.** While putting one pair
+  in order it overwrote the record it was comparing, so the rest of the bucket was
+  compared with the wrong one: 50 identical records gave 150 pairs, not 1,225.
+  Rerun any resolution that used the `lsh` strategy; expect more candidate pairs.
 
 ## [3.15.10] - 2026-12-26
 
