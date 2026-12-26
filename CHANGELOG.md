@@ -46,6 +46,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   data gives the same results as before.
 - `EmbeddingService` no longer needs database credentials to compute embeddings. It
   opens the configured database when embeddings are read or stored.
+- **Two collections resolved in one database no longer damage each other's
+  clusters.** The default edge and cluster collections have the same name for
+  every source collection, so resolving `products` after `customers` deleted the
+  customers' clusters and could join unrelated products that shared keys with
+  matching customers. Clustering, cluster validation and the MCP `get_clusters`
+  tool now consider only the collection they were asked about. If you resolved
+  several collections with the default names, run each one again.
+- `validate_clusters` no longer reports a pair a steward rejected as an error.
 
 ## [3.15.10] - 2026-12-26
 
