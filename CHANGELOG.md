@@ -46,6 +46,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   data gives the same results as before.
 - `EmbeddingService` no longer needs database credentials to compute embeddings. It
   opens the configured database when embeddings are read or stored.
+- **`--host` and explicit host arguments win over `ARANGO_ENDPOINT`.** A command
+  given `--host localhost` connected to the environment's server.
+- The CLI, the MCP server and `arangoimport` accept the same variables for the
+  server and the user. An empty `ARANGO_PORT` means the default port.
+
+### Security
+
+- **An `https://` `ARANGO_ENDPOINT` is no longer contacted over `http`.** The CLI
+  and the Python API dropped the scheme and sent the password unencrypted. They
+  and `arangoimport` now also honour `ARANGO_TLS`.
+- **Importing the package no longer loads a `.env` file.** LiteLLM did that as a
+  side effect, which could point a connection at another server. If you relied on
+  it for your LLM key, export the key, or load the file yourself.
 
 ## [3.15.10] - 2026-12-26
 
